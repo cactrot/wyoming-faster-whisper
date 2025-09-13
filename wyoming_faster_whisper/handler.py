@@ -76,7 +76,11 @@ class FasterWhisperEventHandler(AsyncEventHandler):
             text = " ".join(segment.text for segment in segments)
             _LOGGER.info(text)
 
-            await self.write_event(Transcript(text=text).event())
+            try:
+                await self.write_event(Transcript(text=text).event())
+            except Exception as err:
+                _LOGGER.debug("Caught exception: {}".format(err))
+            
             _LOGGER.debug("Completed request")
 
             # Reset
